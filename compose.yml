@@ -1,0 +1,36 @@
+services:
+  comfyui:
+    build:
+      context: .
+      target: sage3
+      args:
+        SOURCE_COMMIT: c9602625e445e9ee37d3ac6faf5ea9ec1e0de87e
+        RUNTIME_UID: "1000"
+        RUNTIME_GID: "1000"
+    image: comfyui-local:c9602625-cu133-py313-sage3
+    user: "1000:1000"
+    ports:
+      - "127.0.0.1:8188:8188"
+    environment:
+      NVIDIA_VISIBLE_DEVICES: "0"
+      NVIDIA_DRIVER_CAPABILITIES: compute,utility
+      PIP_CONSTRAINT: /config/core-constraints.txt
+      UV_CONSTRAINT: /config/core-constraints.txt
+    gpus:
+      - driver: nvidia
+        device_ids: ["0"]
+        capabilities: [gpu]
+    security_opt:
+      - no-new-privileges:true
+    cap_drop:
+      - ALL
+    volumes:
+      - ./models:/models:ro
+      - ./custom_nodes:/custom_nodes:rw
+      - ./run/input:/run/input:rw
+      - ./run/temp:/run/temp:rw
+      - ./run/user:/run/user:rw
+      - ./run/node-venv:/run/node-venv:rw
+      - ./output:/output:rw
+      - ./config:/config:ro
+    restart: unless-stopped

@@ -1,0 +1,11 @@
+.git
+.github
+.ci
+models
+custom_nodes
+run
+output
+config/*.lock
+config/*secret*
+**/__pycache__
+**/*.pyc

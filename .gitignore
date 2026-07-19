@@ -1,0 +1,16 @@
+# Host-owned persistent inference data
+/models/
+/custom_nodes/
+/run/
+/output/
+
+# Large, locally provisioned build inputs; retain their manifest and requirements.
+/wheels/*.whl
+
+# Local secrets and overrides
+/.env
+/.env.*
+!/.env.example
+
+# Generated wiki navigation cache
+/.codex/wiki/.index/

@@ -1,0 +1,5 @@
+torch==2.14.0a0.post20260719
+torchvision==0.29.0a0.post20260719
+torchaudio==2.11.0a0.post20260719
+pytorch-triton==3.8.0+git694c0c3b.post20260719
+sageattn3==1.0.0

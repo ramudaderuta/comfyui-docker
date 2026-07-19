@@ -1,0 +1,17 @@
+services:
+  model-maintenance:
+    extends:
+      file: compose.yml
+      service: comfyui
+    profiles: [maintenance]
+    ports: []
+    restart: "no"
+    volumes:
+      - ./models:/models:rw
+      - ./custom_nodes:/custom_nodes:rw
+      - ./run/input:/run/input:rw
+      - ./run/temp:/run/temp:rw
+      - ./run/user:/run/user:rw
+      - ./run/node-venv:/run/node-venv:rw
+      - ./output:/output:rw
+      - ./config:/config:ro
