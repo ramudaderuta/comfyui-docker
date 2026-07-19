@@ -22,3 +22,10 @@ Append-only history for wiki updates caused by scope work, implementation closeo
 - Pages: none
 - Verification: git submodule status --recursive; docker compose -f compose.yml config --no-interpolate
 - Residual risk: Initial deployment repository contents are staged only; no commit or push was authorized.
+
+## 2026-07-19T17:21:27Z [deployment-repository-migration]
+
+- Summary: Committed and pushed the initialized deployment repository to origin/main; confirmed the official src submodule is locally initialized and pinned at c9602625.
+- Pages: none
+- Verification: git status --short --branch; git submodule status --recursive; docker compose -f compose.yml ps
+- Residual risk: No runtime configuration or persistent deployment data was changed.

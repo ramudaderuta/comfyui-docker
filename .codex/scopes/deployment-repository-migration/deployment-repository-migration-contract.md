@@ -91,3 +91,4 @@ Forbidden changes:
 - 2026-07-20: initialized `src/` against official ComfyUI, fetched the requested history, verified a clean equality baseline, and detached at `c9602625`.
 - 2026-07-20: configured deployment `origin` as `https://github.com/ramudaderuta/comfyui-docker.git`; the user subsequently authorized the initial commit and push.
 - 2026-07-20: passed `git diff --cached --check`, submodule/gitlink validation, ignore probes, wiki lint/doctor/surface checks, and the deployment Compose configuration check. The existing localhost-only `comfyui` service remained up throughout.
+- 2026-07-20: committed and pushed the initial deployment repository as `e91371e` on `origin/main`; initialized the local `src` submodule registration and reconfirmed the clean `c9602625` pin.
