@@ -25,7 +25,7 @@ services:
     cap_drop:
       - ALL
     volumes:
-      - ./models:/models:ro
+      - ./models:/models:rw
       - ./custom_nodes:/custom_nodes:rw
       - ./run/input:/run/input:rw
       - ./run/temp:/run/temp:rw

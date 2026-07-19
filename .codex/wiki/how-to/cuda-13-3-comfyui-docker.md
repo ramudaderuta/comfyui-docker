@@ -22,7 +22,7 @@ tags:
   - comfyui
   - operations
 last_checked: 2026-07-20
-updated: 2026-07-19T17:06:10Z
+updated: 2026-07-20T01:28:00+08:00
 ---
 
 # CUDA 13.3 ComfyUI Docker deployment
@@ -33,7 +33,7 @@ The active deployment is `/data/linux-fast/comfyui-docker`, an independent Git r
 
 ## Persistent data and models
 
-`models/`, `custom_nodes/`, `run/`, and `output/` are host-owned. Models are mounted read-only for inference. Diffusion-only Krea2 files belong in `models/diffusion_models`; the Qwen3VL text encoder belongs in `models/text_encoders`, the Qwen Image VAE in `models/vae`, and LoRAs in `models/loras`. Copy approved model files from the source disk, verify source and destination SHA-256 values, and do not rename a file when its requested hash does not match.
+`models/`, `custom_nodes/`, `run/`, and `output/` are host-owned. `models/` is mounted read-write so ComfyUI Manager can download approved models directly into its category directories; diffusion-only Krea2 files belong in `models/diffusion_models`, the Qwen3VL text encoder belongs in `models/text_encoders`, the Qwen Image VAE in `models/vae`, and LoRAs in `models/loras`. This grants any user who can access the ComfyUI Manager the ability to write model data to the host-mounted `models/` directory. Verify the SHA-256 value of downloaded or copied model files before relying on them, and do not rename a file when its requested hash does not match.
 
 The node overlay is `run/node-venv`. It receives a `.pth` reference to the immutable image base site-packages and rejects use with a different Python version, CUDA image identity, source commit, or core wheel manifest.
 

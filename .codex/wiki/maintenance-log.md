@@ -29,3 +29,10 @@ Append-only history for wiki updates caused by scope work, implementation closeo
 - Pages: none
 - Verification: git status --short --branch; git submodule status --recursive; docker compose -f compose.yml ps
 - Residual risk: No runtime configuration or persistent deployment data was changed.
+
+## 2026-07-19T17:30:44Z [comfyui-cu133-docker]
+
+- Summary: Changed the ComfyUI models bind mount to read-write so Manager can download approved models directly to host-owned model category directories.
+- Pages: how-to/cuda-13-3-comfyui-docker.md
+- Verification: docker compose config --quiet; docker compose up -d --force-recreate comfyui; GET /system_stats
+- Residual risk: ComfyUI Manager users can now write data under the host-mounted models directory; verify downloaded model hashes before use.
